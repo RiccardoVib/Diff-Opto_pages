@@ -48,20 +48,20 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th rowspan="2">Model</th><th colspan="3">LA-2A</th><th colspan="3">CL 1B</th><th rowspan="2">Params</th><th rowspan="2">FLOPs/sample</th></tr>
+            <tr><th rowspan="2">Model</th><th colspan="3">LA-2A</th><th colspan="3">CL 1B</th></tr>
             <tr><th>MSE (10<sup>−4</sup>)</th><th>ESR</th><th>MRSTFT</th><th>MSE (10<sup>−4</sup>)</th><th>ESR</th><th>MRSTFT</th></tr>
           </thead>
           <tbody>
-            <tr><td>TCN</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>50 k</td><td>9 M</td></tr>
-            <tr><td>GCN-TFiLM</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>71 k</td><td>2 M</td></tr>
-            <tr><td>SPTMod</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>56 k</td><td>144 k</td></tr>
-            <tr><td>Mamba</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>47 k</td><td>207 k</td></tr>
-            <tr><td>GreyComp</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>593</td><td>1 k</td></tr>
-            <tr class="ours"><td>Diff-Opto</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>124</td><td>245</td></tr>
+            <tr><td>TCN</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>GCN-TFiLM</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>SPTMod</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>Mamba</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>GreyComp</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr class="ours"><td>Diff-Opto</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="caption">Best value per column in bold (add <code>class="best"</code> to the cell).</p>
+      <p class="caption">Best value per column in bold.</p>
     </section>
 
     <section>
@@ -70,23 +70,22 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th rowspan="2">Configuration</th><th colspan="3">LA-2A</th><th colspan="3">CL 1B</th><th rowspan="2">Params</th></tr>
+            <tr><th rowspan="2">Configuration</th><th colspan="3">LA-2A</th><th colspan="3">CL 1B</th></tr>
             <tr><th>MSE (10<sup>−4</sup>)</th><th>ESR</th><th>MRSTFT</th><th>MSE (10<sup>−4</sup>)</th><th>ESR</th><th>MRSTFT</th></tr>
           </thead>
           <tbody>
-            <tr class="ours"><td>Diff-Opto (full)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>124</td></tr>
-            <tr><td>Single detector state (N = 1)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>No illumination memory (µ = 0)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>No program-dependent ballistics (γ = µ = 0)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Feedforward topology</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>No coloration SSM</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr class="ours"><td>Diff-Opto (full)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>Single detector state (N = 1)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>No illumination memory (µ = 0)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>No program-dependent ballistics (γ = µ = 0)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>Feedforward topology</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>No coloration SSM</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
             <tr><td>No MSTD loss</td><td>0.321</td><td>0.051</td><td>1.079</td><td>0.344</td><td>0.050</td><td>1.031</td><td>124</td></tr>
           </tbody>
         </table>
       </div>
       <div class="notes">
-        <!-- Ablation discussion: replace the placeholder below -->
-        <p>[Discussion of the ablation results: which components matter most for each device, and why.]</p>
+        <p>[Discussion of the ablation results:]</p>
       </div>
     </section>
 
