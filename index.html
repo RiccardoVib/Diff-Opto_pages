@@ -43,8 +43,8 @@
     </section>
 
         <section>
-      <h2>Results on 10-second excerpts</h2>
-      <p>Objective metrics with each test configuration rendered for 10 s after a 1 s warm-up. The model ranking matches the 4 s evaluation in the paper (Table 2).</p>
+      <h2>Results on 10-second excerpts and ablation study</h2>
+      <p>Objective metrics with each test configuration rendered for 10 s after a 1 s warm-up. The model ranking matches the 4 s evaluation in the paper (Table 2). Ablation study: each row removes or replaces one component of Diff-Opto and retrains the model under the same setup, isolating that component's effect.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -57,33 +57,17 @@
             <tr><td>SPTMod</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
             <tr><td>Mamba</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
             <tr><td>GreyComp</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr class="ours"><td>Diff-Opto</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr class="ours"><td>Diff-Opto (full)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>Diff-Opto Single detector state (N = 1)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>Diff-Opto No illumination memory (µ = 0)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>Diff-Opto No program-dependent ballistics (γ = µ = 0)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>Diff-Opto Feedforward topology</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>Diff-Opto No coloration SSM</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>Diff-Opto No MSTD loss</td><td>0.321</td><td>0.051</td><td>1.079</td><td>0.344</td><td>0.050</td><td>1.031</td></tr>
           </tbody>
         </table>
       </div>
       <p class="caption">Best value per column in bold.</p>
-    </section>
-
-    <section>
-      <h2>Ablation study</h2>
-      <p>Each row removes or replaces one component of Diff-Opto and retrains the model under the same setup, isolating that component's effect.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th rowspan="2">Configuration</th><th colspan="3">LA-2A</th><th colspan="3">CL 1B</th></tr>
-            <tr><th>MSE (10<sup>−4</sup>)</th><th>ESR</th><th>MRSTFT</th><th>MSE (10<sup>−4</sup>)</th><th>ESR</th><th>MRSTFT</th></tr>
-          </thead>
-          <tbody>
-            <tr class="ours"><td>Diff-Opto (full)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Single detector state (N = 1)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>No illumination memory (µ = 0)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>No program-dependent ballistics (γ = µ = 0)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Feedforward topology</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>No coloration SSM</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>No MSTD loss</td><td>0.321</td><td>0.051</td><td>1.079</td><td>0.344</td><td>0.050</td><td>1.031</td></tr>
-          </tbody>
-        </table>
-      </div>
       <div class="notes">
         <p>[Discussion of the ablation results:]</p>
       </div>
