@@ -42,34 +42,50 @@
       <div class="keywords"><strong>Index Terms:</strong> dynamic range compression, gray-box modeling, state-space models, LA-2A, CL 1B, differentiable digital signal processing</div>
     </section>
 
-        <section>
-      <h2>Results on 10-second excerpts and ablation study</h2>
-      <p>Objective metrics with each test configuration rendered for 10 s after a 1 s warm-up. The model ranking matches the 4 s evaluation in the paper (Table 2). Ablation study: each row removes or replaces one component of Diff-Opto and retrains the model under the same setup, isolating that component's effect.</p>
+<section>
+      <h2>Results on 10-second excerpts</h2>
+      <p>Objective metrics with each test configuration rendered for 10 s after a 1 s warm-up. Parameter count and FLOPs per output sample are reported. The best value in each column is in bold.</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th rowspan="2">Model</th><th colspan="3">LA-2A</th><th colspan="3">CL 1B</th></tr>
+            <tr><th rowspan="2">Model</th><th colspan="3">LA-2A</th><th colspan="3">CL 1B</th><th rowspan="2">Params</th><th rowspan="2">FLOPs/sample</th></tr>
             <tr><th>MSE (10<sup>−4</sup>)</th><th>ESR</th><th>MRSTFT</th><th>MSE (10<sup>−4</sup>)</th><th>ESR</th><th>MRSTFT</th></tr>
           </thead>
           <tbody>
-            <tr><td>TCN</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>GCN-TFiLM</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>SPTMod</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Mamba</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>GreyComp</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr class="ours"><td>Diff-Opto (full)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Diff-Opto Single detector state (N = 1)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Diff-Opto No illumination memory (µ = 0)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Diff-Opto No program-dependent ballistics (γ = µ = 0)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Diff-Opto Feedforward topology</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Diff-Opto No coloration SSM</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Diff-Opto No MSTD loss</td><td>0.321</td><td>0.051</td><td>1.079</td><td>0.344</td><td>0.050</td><td>1.031</td></tr>
+            <tr><td>TCN</td><td>7.086</td><td>0.341</td><td>0.982</td><td>2.209</td><td>0.156</td><td class="best">0.859</td><td>~50 k</td><td>~9 M</td></tr>
+            <tr><td>GCN-TFiLM</td><td>8.284</td><td>1.491</td><td>1.775</td><td>2.949</td><td>1.534</td><td>1.774</td><td>~71 k</td><td>~2 M</td></tr>
+            <tr><td>SPTMod</td><td>0.485</td><td>0.079</td><td>1.316</td><td>0.455</td><td>0.051</td><td>1.037</td><td>~56 k</td><td>~144 k</td></tr>
+            <tr><td>Mamba</td><td>0.396</td><td>0.059</td><td>1.254</td><td class="best">0.121</td><td class="best">0.020</td><td>1.360</td><td>~47 k</td><td>~207 k</td></tr>
+            <tr><td>GreyComp</td><td>0.637</td><td>0.052</td><td>1.116</td><td>0.808</td><td>0.067</td><td>1.575</td><td>~593</td><td>~1 k</td></tr>
+            <tr class="ours"><td>Diff-Opto</td><td class="best">0.229</td><td class="best">0.031</td><td class="best">0.903</td><td>0.290</td><td>0.035</td><td>0.966</td><td class="best">~124</td><td class="best">~245</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="caption">Best value per column in bold.</p>
+    </section>
+
+    <section>
+      <h2>Ablation study</h2>
+      <p>Each row removes or replaces one component of Diff-Opto and retrains the model under the same setup, isolating that component's effect.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th rowspan="2">Configuration</th><th colspan="3">LA-2A</th><th colspan="3">CL 1B</th></tr>
+            <tr><th>MSE (10<sup>−4</sup>)</th><th>ESR</th><th>MRSTFT</th><th>MSE (10<sup>−4</sup>)</th><th>ESR</th><th>MRSTFT</th></tr>
+          </thead>
+          <tbody>
+            <tr class="ours"><td>Diff-Opto (full)</td><td>0.229</td><td>0.031</td><td>0.903</td><td>0.290</td><td>0.035</td><td>0.966</td></tr>
+            <tr><td>Single detector state (<i>N</i> = 1)</td><td>0.628</td><td>0.057</td><td>1.161</td><td>0.692</td><td>0.065</td><td>1.334</td></tr>
+            <tr><td>No illumination memory (µ = 0)</td><td>0.493</td><td>0.051</td><td>1.091</td><td>0.413</td><td>0.043</td><td>1.170</td></tr>
+            <tr><td>No program-dependent ballistics (γ = µ = 0)</td><td>0.857</td><td>0.086</td><td>1.443</td><td>0.428</td><td>0.044</td><td>1.183</td></tr>
+            <tr><td>Feedforward topology</td><td>0.438</td><td>0.063</td><td>1.117</td><td>0.489</td><td>0.065</td><td>1.180</td></tr>
+            <tr><td>No coloration SSM</td><td>1.206</td><td>0.100</td><td>1.045</td><td>0.990</td><td>0.102</td><td>1.128</td></tr>
+            <tr><td>No MSTD loss</td><td>0.260</td><td>0.044</td><td>0.909</td><td>0.333</td><td>0.058</td><td>0.986</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="notes">
-        <p>[Discussion of the ablation results:]</p>
+        <p>Every ablated variant is worse than the full model on both devices, so each component contributes to the result. The largest drops come from removing the coloration SSM and from reducing the detector to a single state, which raises MSE significantly on both devices and gives the worst MRSTFT on the CL 1B. A single smoother cannot reproduce the fast-then-slow, two-stage release of optical compressors.</p>
+        <p>Program-dependent ballistics matter most on the LA-2A: removing them (γ = µ = 0) raises significantly MSE. The LA-2A has no timing controls, so its attack and release depend entirely on the signal history. On the CL 1B, where the attack and release controls set the time constants, the effect is smaller. Detecting the level on the output also helps, as shown by the degradation when replacing the feedback topology with a feedforward one. Training without the MSTD loss gives the smallest but consistent degradation.</p>
       </div>
     </section>
 
